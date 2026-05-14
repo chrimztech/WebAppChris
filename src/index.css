@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 20 10% 5%;
+    --foreground: 40 20% 92%;
+
+    --card: 20 8% 10%;
+    --card-foreground: 40 20% 92%;
+
+    --popover: 20 8% 10%;
+    --popover-foreground: 40 20% 92%;
+
+    --primary: 40 60% 50%;
+    --primary-foreground: 20 10% 5%;
+
+    --secondary: 20 8% 15%;
+    --secondary-foreground: 40 20% 85%;
+
+    --muted: 20 6% 18%;
+    --muted-foreground: 30 10% 55%;
+
+    --accent: 15 70% 45%;
+    --accent-foreground: 40 20% 95%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 30 8% 20%;
+    --input: 30 8% 20%;
+    --ring: 40 60% 50%;
+
+    --radius: 0.5rem;
+
+    --gold: 40 60% 50%;
+    --gold-light: 40 70% 65%;
+    --gold-dark: 40 50% 35%;
+    --warm-black: 20 10% 5%;
+    --gallery-dark: 20 8% 8%;
+    --gallery-surface: 20 8% 12%;
+
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+
+    --sidebar-background: 20 8% 8%;
+    --sidebar-foreground: 40 20% 85%;
+    --sidebar-primary: 40 60% 50%;
+    --sidebar-primary-foreground: 20 10% 5%;
+    --sidebar-accent: 20 8% 15%;
+    --sidebar-accent-foreground: 40 20% 85%;
+    --sidebar-border: 30 8% 20%;
+    --sidebar-ring: 40 60% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .text-gradient-gold {
+    background: linear-gradient(135deg, hsl(40 70% 65%), hsl(40 60% 50%), hsl(40 50% 35%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-gallery-gradient {
+    background: linear-gradient(180deg, hsl(20 10% 5%) 0%, hsl(20 8% 8%) 100%);
+  }
+
+  .border-gold-subtle {
+    border-color: hsl(40 60% 50% / 0.2);
+  }
+
+  .shadow-gold {
+    box-shadow: 0 0 40px hsl(40 60% 50% / 0.1);
+  }
+
+  .artwork-card-hover {
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .artwork-card-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px hsl(20 10% 0% / 0.5), 0 0 30px hsl(40 60% 50% / 0.08);
+  }
+}

@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.0.xsd">
+
+    <!-- Users Table -->
+    <changeSet id="create-users-table" author="chrisepic">
+        <createTable tableName="users">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="email" type="VARCHAR(255)" >
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="password" type="VARCHAR(255)" >
+                <constraints nullable="false"/>
+            </column>
+            <column name="first_name" type="VARCHAR(100)" >
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_name" type="VARCHAR(100)" >
+                <constraints nullable="false"/>
+            </column>
+            <column name="phone_number" type="VARCHAR(20)" />
+            <column name="role" type="VARCHAR(20)" >
+                <constraints nullable="false"/>
+            </column>
+            <column name="is_active" type="BOOLEAN" defaultValueBoolean="true"/>
+            <column name="is_verified" type="BOOLEAN" defaultValueBoolean="false"/>
+            <column name="profile_image_url" type="VARCHAR(500)" />
+            <column name="bio" type="TEXT" />
+            <column name="created_at" type="TIMESTAMP" >
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="TIMESTAMP" />
+        </createTable>
+    </changeSet>
+
+    <!-- Artworks Table -->
+    <changeSet id="create-artworks-table" author="chrisepic">
+        <createTable tableName="artworks">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="title" type="VARCHAR(255)" >
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="TEXT" />
+            <column name="price" type="DECIMAL(10,2)" >
+                <constraints nullable="false"/>
+            </column>
+            <column name="category" type="VARCHAR(50)" >
+                <constraints nullable="false"/>
+            </column>
+            <column name="image_url" type="VARCHAR(500)" >
+                <constraints nullable="false"/>
+            </column>
+            <column name="file_key" type="VARCHAR(255)" />
+            <column name="artist_id" type="VARCHAR(50)" >
+                <constraints nullable="false"/>
+            </column>
+            <column name="views" type="INTEGER" defaultValue="0"/>
+            <column name="likes" type="INTEGER" defaultValue="0"/>
+            <column name="sales" type="INTEGER" defaultValue="0"/>
+            <column name="created_at" type="TIMESTAMP" >
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="TIMESTAMP" />
+        </createTable>
+    </changeSet>
+
+    <!-- Commissions Table -->
+    <changeSet id="create-commissions-table" author="chrisepic">
+        <createTable tableName="commissions">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="title" type="VARCHAR(255)" >
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="TEXT" />
+            <column name="budget" type="DECIMAL(10,2)" >
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="VARCHAR(20)" >
+                <constraints nullable="false"/>
+            </column>
+            <column name="artist_id" type="VARCHAR(50)" >
+                <constraints nullable="false"/>
+            </column>
+            <column name="customer_id" type="VARCHAR(50)" >
+                <constraints nullable="false"/>
+            </column>
+            <column name="artwork_id" type="BIGINT" />
+            <column name="reference_number" type="VARCHAR(50)" >
+                <constraints unique="true"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP" >
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="TIMESTAMP" />
+        </createTable>
+    </changeSet>
+
+    <!-- User Authorities Table -->
+    <changeSet id="create-user-authorities-table" author="chrisepic">
+        <createTable tableName="user_authorities">
+            <column name="user_id" type="BIGINT" >
+                <constraints nullable="false"/>
+            </column>
+            <column name="authority" type="VARCHAR(50)" >
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addForeignKeyConstraint baseTableName="user_authorities" 
+            baseColumnNames="user_id"
+            referencedTableName="users" 
+            referencedColumnNames="id"
+            constraintName="fk_user_authorities"/>
+    </changeSet>
+
+    <!-- Cart Items Table -->
+    <changeSet id="create-cart-items-table" author="chrisepic">
+        <createTable tableName="cart_items">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="user_id" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="artwork_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="quantity" type="INTEGER" defaultValue="1">
+                <constraints nullable="false"/>
+            </column>
+            <column name="added_at" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addUniqueConstraint tableName="cart_items" columnNames="user_id,artwork_id" constraintName="uq_cart_user_artwork"/>
+    </changeSet>
+
+    <!-- Orders Table -->
+    <changeSet id="create-orders-table" author="chrisepic">
+        <createTable tableName="orders">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="user_id" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="order_number" type="VARCHAR(50)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="total_amount" type="DECIMAL(10,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="VARCHAR(20)" defaultValue="PENDING">
+                <constraints nullable="false"/>
+            </column>
+            <column name="payment_reference" type="VARCHAR(100)"/>
+            <column name="shipping_address" type="TEXT"/>
+            <column name="created_at" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="TIMESTAMP"/>
+        </createTable>
+    </changeSet>
+
+    <!-- Order Items Table -->
+    <changeSet id="create-order-items-table" author="chrisepic">
+        <createTable tableName="order_items">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="order_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="artwork_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="artwork_title" type="VARCHAR(255)"/>
+            <column name="artwork_image_url" type="VARCHAR(500)"/>
+            <column name="artist_id" type="VARCHAR(50)"/>
+            <column name="price" type="DECIMAL(10,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="quantity" type="INTEGER" defaultValue="1">
+                <constraints nullable="false"/>
+            </column>
+            <column name="subtotal" type="DECIMAL(10,2)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addForeignKeyConstraint baseTableName="order_items" baseColumnNames="order_id"
+            referencedTableName="orders" referencedColumnNames="id"
+            constraintName="fk_order_items_order"/>
+    </changeSet>
+
+    <!-- Favorites Table -->
+    <changeSet id="create-favorites-table" author="chrisepic">
+        <createTable tableName="favorites">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="user_id" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="artwork_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addUniqueConstraint tableName="favorites" columnNames="user_id,artwork_id" constraintName="uq_favorite_user_artwork"/>
+    </changeSet>
+
+    <!-- Messages Table -->
+    <changeSet id="create-messages-table" author="chrisepic">
+        <createTable tableName="messages">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="sender_id" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="receiver_id" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="commission_id" type="BIGINT"/>
+            <column name="artwork_id" type="BIGINT"/>
+            <column name="content" type="TEXT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="is_read" type="BOOLEAN" defaultValueBoolean="false"/>
+            <column name="read_at" type="TIMESTAMP"/>
+            <column name="created_at" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <!-- Notifications Table -->
+    <changeSet id="create-notifications-table" author="chrisepic">
+        <createTable tableName="notifications">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="user_id" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="title" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="message" type="TEXT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="notification_type" type="VARCHAR(50)"/>
+            <column name="is_read" type="BOOLEAN" defaultValueBoolean="false"/>
+            <column name="action_url" type="VARCHAR(500)"/>
+            <column name="created_at" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <!-- Reviews Table -->
+    <changeSet id="create-reviews-table" author="chrisepic">
+        <createTable tableName="reviews">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="user_id" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="artist_id" type="VARCHAR(50)"/>
+            <column name="artwork_id" type="BIGINT"/>
+            <column name="commission_id" type="BIGINT"/>
+            <column name="rating" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+            <column name="comment" type="TEXT"/>
+            <column name="is_verified" type="BOOLEAN" defaultValueBoolean="false"/>
+            <column name="created_at" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <!-- Art Classes Table -->
+    <changeSet id="create-art-classes-table" author="chrisepic">
+        <createTable tableName="art_classes">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="title" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="TEXT"/>
+            <column name="instructor_id" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="price" type="DECIMAL(10,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="capacity" type="INTEGER" defaultValue="20"/>
+            <column name="enrolled" type="INTEGER" defaultValue="0"/>
+            <column name="start_date" type="TIMESTAMP"/>
+            <column name="end_date" type="TIMESTAMP"/>
+            <column name="image_url" type="VARCHAR(500)"/>
+            <column name="category" type="VARCHAR(50)"/>
+            <column name="created_at" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <!-- Equipment Table -->
+    <changeSet id="create-equipment-table" author="chrisepic">
+        <createTable tableName="equipment">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="TEXT"/>
+            <column name="category" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="price" type="DECIMAL(10,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="image_url" type="VARCHAR(500)"/>
+            <column name="in_stock" type="BOOLEAN" defaultValueBoolean="true"/>
+            <column name="quantity" type="INTEGER" defaultValue="0"/>
+            <column name="brand" type="VARCHAR(100)"/>
+            <column name="created_at" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <!-- Exhibitions Table -->
+    <changeSet id="create-exhibitions-table" author="chrisepic">
+        <createTable tableName="exhibitions">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="title" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="TEXT"/>
+            <column name="location" type="VARCHAR(255)"/>
+            <column name="start_date" type="TIMESTAMP"/>
+            <column name="end_date" type="TIMESTAMP"/>
+            <column name="image_url" type="VARCHAR(500)"/>
+            <column name="status" type="VARCHAR(20)" defaultValue="UPCOMING"/>
+            <column name="created_at" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <!-- Add Indexes -->
+    <changeSet id="add-indexes" author="chrisepic">
+        <createIndex tableName="artworks" indexName="idx_artwork_artist_id">
+            <column name="artist_id"/>
+        </createIndex>
+        <createIndex tableName="artworks" indexName="idx_artwork_category">
+            <column name="category"/>
+        </createIndex>
+        <createIndex tableName="commissions" indexName="idx_commission_artist_id">
+            <column name="artist_id"/>
+        </createIndex>
+        <createIndex tableName="commissions" indexName="idx_commission_status">
+            <column name="status"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>
